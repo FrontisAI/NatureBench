@@ -541,7 +541,7 @@ code {
 .leaderboard-main-panel .leaderboard-summary .numeric-summary-card {
   min-height: 104px;
   padding: 0.78rem 0.82rem;
-  grid-template-rows: 1.8rem 2rem 2rem;
+  grid-template-rows: 1.8rem 2rem minmax(2rem, auto);
   border-color: color-mix(in srgb, var(--accent-primary) 14%, var(--border-color));
   background: color-mix(in srgb, var(--bg-secondary) 28%, var(--panel));
   box-shadow: none;
@@ -888,6 +888,21 @@ section {
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+.leaderboard-summary .summary-ties {
+  gap: 0.2rem;
+}
+
+.summary-ties .summary-leader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.35rem;
+}
+
+.summary-ties .summary-agent {
+  margin-top: 0;
 }
 
 .panel {

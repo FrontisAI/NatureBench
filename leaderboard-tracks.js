@@ -134,6 +134,8 @@
     const ordered = [...rows].sort((left, right) => (
       right.surpassCount - left.surpassCount
       || right.matchCount - left.matchCount
+      || right.medianAll - left.medianAll
+      || left.name.localeCompare(right.name)
     ));
     let previousKey = "";
     let rank = 0;

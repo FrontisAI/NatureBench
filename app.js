@@ -747,29 +747,37 @@
     const summary = $("summary-metrics");
     if (!summary) return;
 
-    const activeRows = activeLeaderboardRows();
-    const rows = rankLeaderboard(activeRows);
-    const top = rows[0];
-    const topMatch = [...activeRows].sort((a, b) => b.matchCount - a.matchCount || b.surpassCount - a.surpassCount)[0];
-    const topCompletion = [...activeRows].sort((a, b) => b.validCount - a.validCount || b.surpassCount - a.surpassCount)[0];
-    const leaderCard = (row, metric, label) => row
-      ? [formatPercent(row[metric]), label, displayNameForRow(row), row.harness]
-      : ["—", label, "No matching entries", ""];
+    const rows = activeLeaderboardRows();
+    const metricLeaders = (metric) => {
+      const ordered = sortRows(rows, metric);
+      const best = ordered[0]?.[metric];
+      return ordered.filter((row) => row[metric] === best);
+    };
+    const leaderCard = (leaders, metric, label) => leaders.length
+      ? [formatPercent(leaders[0][metric]), label, "", leaders]
+      : ["—", label, "No matching entries", []];
+    const completionLeaders = metricLeaders("completionRate");
     const cards = [
-      [String(activeTrack().taskCount), "Tasks", activeTrack().label, ""],
-      [String(data.benchmark.domainCount), "Scientific domains", "Nature-family task groups", ""],
-      leaderCard(top, "surpassSota", "Best Surpass-SOTA"),
-      leaderCard(topMatch, "matchSota", "Best Match-SOTA"),
-      leaderCard(topCompletion, "completionRate", "Top completion"),
+      [String(activeTrack().taskCount), "Tasks", activeTrack().label, []],
+      [String(data.benchmark.domainCount), "Scientific domains", "Nature-family task groups", []],
+      leaderCard(metricLeaders("surpassSota"), "surpassSota", "Best Surpass-SOTA"),
+      leaderCard(metricLeaders("matchSota"), "matchSota", "Best Match-SOTA"),
+      completionLeaders.length > 1
+        ? [formatPercent(completionLeaders[0].completionRate), "Top completion", `${completionLeaders.length} configurations tied`, []]
+        : leaderCard(completionLeaders, "completionRate", "Top completion"),
     ];
 
-    summary.innerHTML = cards.map(([value, label, note, agent]) => `
+    summary.innerHTML = cards.map(([value, label, note, leaders]) => `
       <div class="metric numeric-summary-card">
         <div class="metric-value">${escapeHtml(value)}</div>
         <div class="metric-label">${escapeHtml(label)}</div>
-        <div class="metric-note">
-          <span>${escapeHtml(note)}</span>
-          ${agent ? `<small class="summary-agent ${agentColorClass(agent)}">${escapeHtml(agent)}</small>` : ""}
+        <div class="metric-note${leaders.length > 1 ? " summary-ties" : ""}">
+          ${leaders.length ? leaders.map((row) => `
+            <div class="summary-leader">
+              <span>${escapeHtml(displayNameForRow(row))}</span>
+              <small class="summary-agent ${agentColorClass(row.harness)}">${escapeHtml(row.harness)}</small>
+            </div>
+          `).join("") : `<span>${escapeHtml(note)}</span>`}
         </div>
       </div>
     `).join("");

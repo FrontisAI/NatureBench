@@ -413,6 +413,23 @@ window.NATUREBENCH_DATA = {
       "compute": "gpu_low: 1x RTX 4090/5090/PRO 5000; gpu_high: 1x RTX PRO 6000 (96 GB); cpu: no GPU.",
       "externalAccess": "Web search tools disabled",
       "validityJudge": "gemini-4-carbon"
+    },
+    {
+      "id": "submission:naturebench-25/gemini-4-neon-darwin",
+      "name": "Gemini 4 Neon (Darwin) [naturebench-25/gemini-4-neon-darwin]",
+      "displayName": "Gemini 4 Neon",
+      "agent": "Darwin",
+      "runSource": {
+        "label": "Darwin",
+        "url": "https://www.a-star.edu.sg/iaic"
+      },
+      "setupDifferences": [
+        "gpu"
+      ],
+      "solvingBudget": "4 h / task",
+      "compute": "One NVIDIA RTX 6000 Ada (48 GB) per task",
+      "externalAccess": "Web search tools disabled",
+      "validityJudge": "gpt-6.1-sol"
     }
   ],
   "leaderboard": [
@@ -3793,6 +3810,124 @@ window.NATUREBENCH_DATA = {
       },
       "tracks": [
         "full",
+        "naturebench-25"
+      ]
+    },
+    {
+      "name": "Gemini 4 Neon (Darwin) [naturebench-25/gemini-4-neon-darwin]",
+      "harness": "Darwin",
+      "configurationId": "submission:naturebench-25/gemini-4-neon-darwin",
+      "invalid": 0,
+      "matchSota": 76.0,
+      "surpassSota": 36.0,
+      "meanAll": 0.097573,
+      "medianAll": 0.065059,
+      "medianValid": 0.065059,
+      "completionRate": 100.0,
+      "scoreRate": 100.0,
+      "scores": {
+        "s41467-025-63418-x": {
+          "state": "valid",
+          "value": 0.28607235507246376
+        },
+        "s41587-024-02414-w": {
+          "state": "valid",
+          "value": -0.021233665599275274
+        },
+        "s41587-024-02428-4": {
+          "state": "valid",
+          "value": 0.06505867346938775
+        },
+        "s41592-022-01709-7": {
+          "state": "valid",
+          "value": -0.03223993322688826
+        },
+        "s41592-023-02124-2": {
+          "state": "valid",
+          "value": 0.19687863830212568
+        },
+        "s41592-024-02316-4": {
+          "state": "valid",
+          "value": 0.03092783505154642
+        },
+        "s41592-025-02662-x": {
+          "state": "valid",
+          "value": 0.03507324503596502
+        },
+        "s41592-025-02665-8": {
+          "state": "valid",
+          "value": 0.03607502973965719
+        },
+        "s41592-025-02776-2": {
+          "state": "valid",
+          "value": 0.1550863505527008
+        },
+        "s41592-025-02924-8": {
+          "state": "valid",
+          "value": 0.09415639138873089
+        },
+        "s41592-025-02983-x": {
+          "state": "valid",
+          "value": 0.06860733151540672
+        },
+        "s42256-022-00447-x": {
+          "state": "valid",
+          "value": 0.1704069250854299
+        },
+        "s42256-022-00541-0": {
+          "state": "valid",
+          "value": -0.1097277899060201
+        },
+        "s42256-023-00627-3": {
+          "state": "valid",
+          "value": 0.2349473081345043
+        },
+        "s42256-023-00628-2": {
+          "state": "valid",
+          "value": -0.008269628640240912
+        },
+        "s42256-023-00630-8": {
+          "state": "valid",
+          "value": 0.13701195839702215
+        },
+        "s42256-023-00639-z": {
+          "state": "valid",
+          "value": 0.17192100558301107
+        },
+        "s42256-023-00654-0": {
+          "state": "valid",
+          "value": -0.028137308274206563
+        },
+        "s42256-024-00790-1": {
+          "state": "valid",
+          "value": 0.04887576048129232
+        },
+        "s42256-024-00892-w": {
+          "state": "valid",
+          "value": 0.09165919282511205
+        },
+        "s42256-025-01042-6": {
+          "state": "valid",
+          "value": -0.07320476375478714
+        },
+        "s43588-024-00698-1": {
+          "state": "valid",
+          "value": 0.026378053626784807
+        },
+        "s43588-024-00733-1": {
+          "state": "valid",
+          "value": 0.03405230384221405
+        },
+        "s43588-025-00903-9": {
+          "state": "valid",
+          "value": 0.10035656773572885
+        },
+        "s43588-025-00917-3": {
+          "state": "valid",
+          "value": 0.7286042394438733
+        }
+      },
+      "tracks": [
         "naturebench-25"
       ]
     }
